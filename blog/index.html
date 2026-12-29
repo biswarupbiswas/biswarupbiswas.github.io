@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog | Biswarup Biswas</title>
+<meta name="description" content="Blog posts by Biswarup Biswas.">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Crimson+Pro:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --ink: #1c1a16; --ink-light: #3a3630; --ink-muted: #6b6459;
+  --parchment: #faf7f2; --parchment-warm: #f5f0e8; --border: #d6cebc;
+  --accent: #8b2e1a; --accent-gold: #c8922a; --nav: rgba(250, 247, 242, 0.96);
+}
+body.dark {
+  --ink: #e8e2d4; --ink-light: #c8c0b0; --ink-muted: #9a907f;
+  --parchment: #171410; --parchment-warm: #1e1a15; --border: #3a3228;
+  --accent: #d4775a; --accent-gold: #d4a44a; --nav: rgba(23, 20, 16, 0.96);
+}
+body {
+  font-family: 'EB Garamond', Georgia, serif; font-size: 21px; line-height: 1.75;
+  background: var(--parchment); color: var(--ink);
+}
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+nav { position: sticky; top: 0; background: var(--nav); border-bottom: 1px solid var(--border); z-index: 10; }
+.nav-inner { max-width: 1100px; margin: 0 auto; padding: 0.7rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+.nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: 1.4rem; }
+.nav-right a { font-family: 'Crimson Pro', serif; font-size: 1.05rem; color: var(--ink-light); text-decoration: none; }
+.nav-right a:hover { color: var(--accent); }
+.theme-btn { background: none; border: 1px solid var(--border); border-radius: 4px; padding: 0.25rem 0.6rem; color: var(--ink-muted); cursor: pointer; font-size: 1rem; }
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.post-head { background: var(--parchment-warm); border-bottom: 1px solid var(--border); padding: 4.5rem 1.5rem 3.5rem; }
+.post-head > div { max-width: 680px; margin: 0 auto; }
+h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 7vw, 3.7rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+.standfirst { font-size: 1.2rem; font-style: italic; line-height: 1.55; color: var(--ink-muted); margin-top: 1.1rem; }
+.byline { font-family: 'Crimson Pro', serif; font-size: 1rem; color: var(--ink-muted); margin-top: 1.6rem; }
+
+.posts { list-style: none; width: calc(100% - 3rem); max-width: 680px; margin: 0 auto; padding: 1.5rem 0 5rem; }
+.posts li { position: relative; padding: 1.8rem 0; border-bottom: 1px solid var(--border); }
+.posts time { font-family: 'Crimson Pro', serif; font-size: 1rem; color: var(--ink-muted); }
+.posts h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; font-weight: 600; line-height: 1.2; margin: 0.2rem 0 0.4rem; text-wrap: balance; }
+.posts h2 a { color: var(--ink); text-decoration: none; }
+.posts h2 a::after { content: ''; position: absolute; inset: 0; }
+.posts li:hover h2 a { color: var(--accent); }
+.posts p { color: var(--ink-muted); line-height: 1.55; }
+footer { border-top: 1px solid var(--border); padding: 2rem 1.5rem; text-align: center; font-family: 'Crimson Pro', serif; font-size: 1rem; color: var(--ink-muted); }
+@media (max-width: 640px) { body { font-size: 19px; } .nav-inner { padding: 0.7rem 1.5rem; } .post-head { padding-top: 3rem; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="https://biswarupbiswas.github.io/" class="nav-brand" aria-label="Biswarup Biswas, home">BB</a>
+    <div class="nav-right">
+      <a href="https://biswarupbiswas.github.io/">Home</a>
+      <button class="theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle light and dark theme">◑</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="post-head">
+  <div>
+    <h1>Blog</h1>
+  </div>
+</header>
+
+<!-- Newest first. For a new post, copy one <li> block to the top and change the date, link, title and summary. -->
+<ul class="posts">
+  <li>
+    <time datetime="2026-12-29">29 December 2026</time>
+    <h2><a href="how-i-use-ai.html">How I use AI in my research</a></h2>
+    <p>Claude writes much of my code now. I still read all of it.</p>
+  </li>
+</ul>
+</main>
+
+<footer>© 2026 Biswarup Biswas · Department of Mathematics, Mahindra University</footer>
+
+<script>
+const btn = document.getElementById('themeBtn');
+let saved = 'dark';
+try { saved = localStorage.getItem('bb-theme') || 'dark'; } catch (e) {}
+document.body.classList.toggle('dark', saved === 'dark');
+btn.addEventListener('click', () => {
+  const dark = document.body.classList.toggle('dark');
+  try { localStorage.setItem('bb-theme', dark ? 'dark' : 'light'); } catch (e) {}
+});
+</script>
+</body>
+</html>
